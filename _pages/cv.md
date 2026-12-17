@@ -28,6 +28,8 @@ Talks
 
 Teaching and Mentoring
 ======
+* Taught CS 660 "Graduate Introduction to Database Systems" at Boston University, Fall 2026 ([course website](https://kylebd99.github.io/CS660/))
+  * This class covers the internals of database systems, from SQL and relational algebra through storage, query execution, optimization, transactions, and recovery.
 * Taught CS 599K "The Theory and Practice of Tractable Programming"
   * This class went through the core theory and systems principles underlying tractable programming languages like SQL, einsum, etc.. 
 
