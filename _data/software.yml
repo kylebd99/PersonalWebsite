@@ -5,6 +5,8 @@
   url: "https://github.com/finch-tensor/finch-tensor"
 - name: "Finch.jl: High-Level Array Programming with Sparsity & Structure"
   url: "https://github.com/finch-tensor/Finch.jl"
+- name: "SAPS: The Sparse Array Programming Suite"
+  url: "https://github.com/SparseArrayProgrammingSuite/SparseArrayProgrammingSuite"
 - name: "Galley.jl"
   url: "https://github.com/kylebd99/Galley.jl"
 - name: "COLOR: Subgraph Cardinality Estimation"
