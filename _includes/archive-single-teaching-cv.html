@@ -14,6 +14,7 @@
     </h3>
     <p class="page__meta">{{ post.type }}, <i>{{ post.venue }}</i>, {% if post.term %}{{ post.term }}{% else %}{{ post.date | date: "%Y" }}{% endif %}</p>
     {% if post.excerpt %}<p class="archive__item-excerpt" itemprop="description">{{ post.excerpt | markdownify | remove: "<p>" | remove: "</p>" }}</p>{% endif %}
+    {% if post.evaluation %}<p class="archive__item-excerpt">Course evaluation: {{ post.evaluation }}</p>{% endif %}
     </li>
   </article>
 </div>

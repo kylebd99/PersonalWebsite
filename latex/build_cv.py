@@ -4,11 +4,14 @@
 Reads the same sources as the web CV (/cv/):
   _config.yml             name, title, contact links (the `author:` block)
   _data/education.yml     Education
+  _data/research_interests.yml  Research Interests
   _publications/          Publications
   _data/submissions.yml   Work in Progress
+  _grants/               Grants
   _talks/                 Talks
   _teaching/              Teaching and Mentoring
   _data/service.yml       Service
+  _data/software.yml      Open Source Software
   _data/experience.yml    Industry experience
 
 and writes one .tex file per section into latex/generated/, which cv.tex
@@ -161,6 +164,10 @@ def education():
     ])
 
 
+def research_interests():
+    return ", ".join(tex(i) for i in read_data("research_interests")) + "\n"
+
+
 EQUAL_MARK = r"$^{*}$"
 ALPHA_MARK = r"(+)"
 
@@ -232,6 +239,30 @@ def submissions():
     return itemize(items)
 
 
+def grants():
+    """Line 1: funder (and status), with the award on the right.
+    Line 2: project title, with the dates on the right."""
+    items = []
+    grants_list = read_collection("grants")
+    for g in grants_list:
+        funder = tex(g.get("funder", ""))
+        if g.get("status"):
+            funder += r" \textnormal{[Status: %s]}" % tex(g["status"])
+        amount = tex(g.get("total", ""))
+        if g.get("bu_share"):
+            amount += " (%s)" % tex(g["bu_share"])
+        items.append(r"\cvpub{%s}{%s}" % (funder, amount)
+                     + "\n    \\cvdesc{\\textit{%s} \\cvdate{%s}}"
+                     % (tex(g.get("title", "")), tex(g.get("when", ""))))
+    if not items:
+        return ""
+    note = ""
+    if any(g.get("bu_share") for g in grants_list):
+        note = ("{\\small\\itshape For collaborative grants, the total award is "
+                "listed first, with the Boston University portion in parentheses.\\par}\n")
+    return itemize(items) + note
+
+
 def talks():
     items = []
     for t in read_collection("talks"):
@@ -250,9 +281,11 @@ def teaching():
         if c.get("link"):
             title = r"\href{%s}{%s}" % (url(c["link"]), title)
         line = r"\textbf{%s}, %s \cvdate{%s}" % (title, tex(c.get("venue", "")), tex(when))
-        desc = excerpt(c)
+        desc = tex_markdown(excerpt(c))
+        if c.get("evaluation"):
+            desc += r" \cvdate{Course evaluation: %s}" % tex(c["evaluation"])
         if desc:
-            line += "\n    \\cvdesc{%s}" % tex_markdown(desc)
+            line += "\n    \\cvdesc{%s}" % desc
         items.append(line)
     return itemize(items)
 
@@ -262,6 +295,16 @@ def service():
     for s in read_data("service"):
         what = ", ".join(tex(x) for x in (s.get("role"), s.get("venue")) if x)
         items.append(r"%s \cvdate{%s}" % (what, tex(s.get("year", ""))))
+    return itemize(items)
+
+
+def software():
+    items = []
+    for s in read_data("software"):
+        link = str(s.get("url", ""))
+        shown = re.sub(r"^https?://", "", link).rstrip("/")
+        items.append(r"\textbf{%s} \cvdate{\href{%s}{%s}}" % (
+            tex(s.get("name", "")), url(link), tex(shown)))
     return itemize(items)
 
 
@@ -286,11 +329,14 @@ if __name__ == "__main__":
     write("header", header(CONFIG))
     for name, title, fn in [
             ("education", "Education", education),
+            ("research_interests", "Research Interests", research_interests),
             ("publications", "Publications", publications),
             ("submissions", "Work in Progress", submissions),
+            ("grants", "Grants", grants),
             ("talks", "Talks", talks),
             ("teaching", "Teaching and Mentoring", teaching),
             ("service", "Service", service),
+            ("software", "Open Source Software", software),
             ("experience", "Industry Experience", experience)]:
         write(name, fn(), title)
     print(f"Wrote CV sections to {OUT}")

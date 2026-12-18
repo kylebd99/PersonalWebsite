@@ -128,6 +128,12 @@ collections:
   talks:
     output: false
     permalink: /:collection/:path/
+  # Grants, one file each. Fields: title (the project), funder, total,
+  # bu_share (BU's portion of a collaborative grant), when, optional status,
+  # and date (the start, for ordering newest first). Shown only on the CV.
+  grants:
+    output: false
+    permalink: /:collection/:path/
 
 
 # These settings control how pages and collections are included in the site

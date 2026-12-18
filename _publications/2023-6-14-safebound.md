@@ -4,7 +4,7 @@ collection: publications
 permalink: /publication/2023-6-14-safebound
 excerpt: 'This project uses the degree sequence bounds that we proved previously, and incorporates them into a practical cardinality estimation framework.'
 date: 2023-6-14
-venue: 'PACMMOD 2023'
+venue: 'PACMMOD (SIGMOD) 2023'
 authors: ['K. Deeds', 'D. Suciu', 'M. Balazinska']
 paperurl: 'https://arxiv.org/pdf/2211.09864'
 citation: 'Deeds, K., Suciu, D., &amp; Balazinska, M. (2022). SafeBound: A Practical System for Generating Cardinality Bounds. arXiv preprint arXiv:2211.09864.'

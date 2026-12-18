@@ -1,0 +1,10 @@
+---
+title: "Improving Cardinality Bounds with Partition Constraints"
+collection: talks
+type: "Talk"
+permalink: /talks/2023-10-24-Simons
+venue: "Simons Institute"
+date: 2023-10-24
+location: "Berkeley, California"
+---
+This talk presented our work on using partition constraints to tighten cardinality bounds for conjunctive queries.

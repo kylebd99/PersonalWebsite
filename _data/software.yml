@@ -1,0 +1,13 @@
+# Open source software listed in the Open Source Software section of the CV (/cv/ and the PDF).
+- name: "GovScape"
+  url: "https://github.com/govscape/govscape"
+- name: "Finch-tensor: An Optimized Framework for Sparse Array Programming"
+  url: "https://github.com/finch-tensor/finch-tensor"
+- name: "Finch.jl: High-Level Array Programming with Sparsity & Structure"
+  url: "https://github.com/finch-tensor/Finch.jl"
+- name: "Galley.jl"
+  url: "https://github.com/kylebd99/Galley.jl"
+- name: "COLOR: Subgraph Cardinality Estimation"
+  url: "https://github.com/uwdb/color"
+- name: "SafeBound"
+  url: "https://github.com/kylebd99/SafeBound"
