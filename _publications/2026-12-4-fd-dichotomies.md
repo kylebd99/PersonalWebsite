@@ -3,7 +3,7 @@ title: "Lower Bounds and Linear-Time Dichotomies for Conjunctive Queries with Fu
 collection: publications
 permalink: /publication/2026-12-4-fd-dichotomies
 excerpt: 'This paper proves a complete dichotomy for which conjunctive queries over databases with functional dependencies can be answered with linear preprocessing and constant delay.'
-date: 2026-12-4
+date: 2027-3-1
 venue: 'ICDT 2027'
 paperurl: 'https://arxiv.org/abs/2612.07381'
 citation: 'Deeds, K., Merkl, T. C., Paul-Pena, D., Seshadhri, C., &amp; Surianarayanan, V. (2026). Lower Bounds and Linear-Time Dichotomies for Conjunctive Queries with Functional Dependencies and Partition Constraints. To appear in the 30th International Conference on Database Theory (ICDT 2027). arXiv:2612.07381.'
