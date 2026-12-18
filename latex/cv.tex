@@ -30,11 +30,17 @@
 % Entry lists.
 \newlist{cvlist}{itemize}{1}
 \setlist[cvlist]{label={}, leftmargin=0pt, itemsep=4pt, topsep=2pt, parsep=0pt}
-\newcommand{\cvvenue}[1]{\textsc{#1}:}
 % Right-aligned date that ends the line; moves to its own line rather than splitting.
 \newcommand{\cvdate}[1]{{\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfil\mbox{#1}%
   \parfillskip=0pt \finalhyphendemerits=0 \par}}
 \newcommand{\cvdesc}[1]{{\small #1\par}}
+% An unnumbered footnote, for the key to the author marks.
+\newcommand{\cvlegend}[1]{{\let\thefootnote\relax\footnotetext{#1}}}
+% Publication heading: bold title wrapping on the left, venue pinned to the top right.
+\newsavebox{\cvvenuebox}
+\newcommand{\cvpub}[2]{\sbox{\cvvenuebox}{#2}%
+  \parbox[t]{\dimexpr\linewidth-\wd\cvvenuebox-1.5em\relax}{\raggedright\textbf{#1}\strut}%
+  \hfill\usebox{\cvvenuebox}\par}
 
 % Header fields, set by generated/header.tex.
 \newcommand{\cvname}[1]{\def\thecvname{#1}}
@@ -61,6 +67,7 @@
 
 \input{generated/education}
 \input{generated/publications}
+\input{generated/submissions}
 \input{generated/talks}
 \input{generated/teaching}
 \input{generated/service}

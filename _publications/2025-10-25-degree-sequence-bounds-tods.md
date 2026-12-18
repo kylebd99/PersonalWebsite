@@ -4,7 +4,8 @@ collection: publications
 permalink: /publication/2025-10-25-degree-sequence-bounds-tods
 excerpt: 'This is the journal version of our ICDT 2023 paper, extending the degree sequence bound for join cardinality estimation with a full treatment of the underlying theory and algorithms.'
 date: 2025-10-25
-venue: 'ACM Transactions on Database Systems (TODS) 2025'
+venue: 'ACM TODS 2025'
+authors: ['K. Deeds', 'D. Suciu', 'M. Balazinska', 'W. Cai']
 paperurl: 'https://dl.acm.org/doi/10.1145/3716378'
 citation: 'Deeds, K., Suciu, D., Balazinska, M., &amp; Cai, W. (2025). Degree Sequence Bounds. ACM Transactions on Database Systems, 51(1), Article 4, 1-27. https://doi.org/10.1145/3716378'
 ---

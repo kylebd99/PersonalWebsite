@@ -5,6 +5,7 @@ permalink: /publication/2023-9-13-sigmod-blog
 excerpt: 'This blog post discusses the dual approaches for conservative cardinality estimation in SafeBound and FactorJoin.'
 date: 2023-9-13
 venue: 'ACM SIGMOD Blog'
+authors: ['K. Deeds', 'Z. Wu']
 paperurl: 'https://wp.sigmod.org/?p=3707'
 citation: 'Deeds, K., & Wu. Z., The Case for Cardinality Bounds: Principled Conservatism in Query Optimization. Sept. 9th 2023. ACM SIGMOD Blog.'
 ---

@@ -18,9 +18,25 @@ Education
 {% endfor %}
 Publications
 ======
+{% assign equal_pubs = site.publications | where_exp: "p", "p.equal_contribution" %}
+{% assign alpha_pubs = site.publications | where: "alphabetical", true %}
   <ul>{% for post in site.publications reversed %}
     {% include archive-single-cv.html %}
   {% endfor %}</ul>
+{% if equal_pubs.size > 0 or alpha_pubs.size > 0 %}
+<p style="font-size: 0.75em; border-top: 1px solid #ddd; padding-top: 0.4em; margin-top: 0.5em;">{% if equal_pubs.size > 0 %}<sup>*</sup> Equal contribution.{% endif %}{% if equal_pubs.size > 0 and alpha_pubs.size > 0 %} &nbsp; {% endif %}{% if alpha_pubs.size > 0 %}(α) Authors listed alphabetically.{% endif %}</p>
+{% endif %}
+
+{% if site.data.submissions and site.data.submissions.size > 0 %}
+Work in Progress
+======
+  <ul>{% for paper in site.data.submissions %}
+    <div class="list__item"><article class="archive__item"><li>
+      <h3 class="archive__item-title">{% if paper.link %}<a href="{{ paper.link }}">{{ paper.title }}</a>{% else %}{{ paper.title }}{% endif %}</h3>
+      <p class="archive__item-excerpt">{% include cv-authors.html entry=paper %}. <em>{{ paper.status | default: "Under review" }}</em>.</p>
+    </li></article></div>
+  {% endfor %}</ul>
+{% endif %}
 
 Talks
 ======

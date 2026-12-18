@@ -5,6 +5,7 @@ Reads the same sources as the web CV (/cv/):
   _config.yml             name, title, contact links (the `author:` block)
   _data/education.yml     Education
   _publications/          Publications
+  _data/submissions.yml   Work in Progress
   _talks/                 Talks
   _teaching/              Teaching and Mentoring
   _data/service.yml       Service
@@ -160,24 +161,74 @@ def education():
     ])
 
 
+EQUAL_MARK = r"$^{*}$"
+ALPHA_MARK = r"($\alpha$)"
+
+# The key to the marks, set as an unnumbered footnote (\cvlegend in cv.tex)
+# on the first entry that uses a mark, so it lands on that page.
+LEGEND = {"text": "", "placed": False}
+
+
+def author_line(p):
+    """Authors with the owner's name in bold. Names listed in
+    `equal_contribution` get EQUAL_MARK; `alphabetical: true` adds ALPHA_MARK."""
+    equal = set(p.get("equal_contribution") or [])
+    for name in equal - set(p.get("authors") or []):
+        print("warning: %r in equal_contribution is not among the authors of %s"
+              % (name, p.get("title")))
+    names = [tex(a) + (EQUAL_MARK if a in equal else "")
+             for a in p.get("authors") or []]
+    who = bold_own_name(", ".join(names))
+    if p.get("alphabetical"):
+        who += " " + ALPHA_MARK
+    if (equal or p.get("alphabetical")) and LEGEND["text"] and not LEGEND["placed"]:
+        who += r"\cvlegend{%s}" % LEGEND["text"]
+        LEGEND["placed"] = True
+    return who
+
+
+def mark_legend(entries):
+    """The key to the author marks, listing only the marks in use."""
+    notes = []
+    if any(e.get("equal_contribution") for e in entries):
+        notes.append(EQUAL_MARK + " Equal contribution.")
+    if any(e.get("alphabetical") for e in entries):
+        notes.append(ALPHA_MARK + " Authors listed alphabetically.")
+    return r" \quad ".join(notes)
+
+
 def publications():
+    """Line 1: title, with venue and year on the right.
+    Line 2: authors (from the `authors` list), then the paper link.
+    Entries without `authors` fall back to their full citation."""
+    pubs = read_collection("publications")
     items = []
-    for p in read_collection("publications"):
-        title = str(p.get("title", ""))
-        citation = str(p.get("citation") or "")
-        if citation:
-            text = bold_own_name(tex(" ".join(citation.split())))
+    for p in pubs:
+        venue = str(p.get("venue") or "")
+        if not re.search(r"\b(19|20)\d\d\b", venue):
+            venue = ("%s %d" % (venue, p["_date"].year)).strip()
+        line = r"\cvpub{%s}{%s}" % (tex(p.get("title", "")), tex(venue))
+
+        if p.get("authors"):
+            second = author_line(p)
         else:
-            text = r"\textit{%s}. %s." % (tex(title), tex(p.get("venue", "")))
-        # Awards and notes kept only in the title, e.g. "(Best Paper)".
-        note = re.search(r"\(([^()]*)\)\s*$", title)
-        if note and note.group(1) not in citation:
-            text += r" \textbf{%s.}" % tex(note.group(1))
+            second = bold_own_name(tex(" ".join(str(p.get("citation") or "").split())))
         if p.get("paperurl"):
-            text += r" \href{%s}{[link]}" % url(p["paperurl"])
-        venue = p.get("venue", "")
-        label = r"\cvvenue{%s} " % tex(venue) if venue else ""
-        items.append(label + text)
+            second += r" \quad \href{%s}{[link]}" % url(p["paperurl"])
+        items.append(line + "\n    \\cvdesc{%s}" % second)
+    return itemize(items)
+
+
+def submissions():
+    """Same two-line layout as publications, with the status on the right."""
+    items = []
+    for p in read_data("submissions"):
+        line = r"\cvpub{%s}{%s}" % (tex(p.get("title", "")),
+                                    tex(p.get("status") or "Under review"))
+        second = author_line(p)
+        if p.get("link"):
+            second += r" \quad \href{%s}{[link]}" % url(p["link"])
+        items.append(line + "\n    \\cvdesc{%s}" % second)
     return itemize(items)
 
 
@@ -231,10 +282,12 @@ if __name__ == "__main__":
     CONFIG = yaml.safe_load((ROOT / "_config.yml").read_text(encoding="utf-8"))
     SITE_URL = str(CONFIG.get("url") or "").rstrip("/")
     OUT.mkdir(exist_ok=True)
+    LEGEND["text"] = mark_legend(read_collection("publications") + read_data("submissions"))
     write("header", header(CONFIG))
     for name, title, fn in [
             ("education", "Education", education),
             ("publications", "Publications", publications),
+            ("submissions", "Work in Progress", submissions),
             ("talks", "Talks", talks),
             ("teaching", "Teaching and Mentoring", teaching),
             ("service", "Service", service),

@@ -1,0 +1,14 @@
+# Papers under submission, listed in the "Work in Progress" section of the CV
+# (/cv/ and the PDF), in display order. The section is hidden when this is empty.
+# Fields: title, authors (same initials format as _publications), status
+# (shown on the right; defaults to "Under review"), and an optional link.
+# When a paper is accepted, move it to _publications/.
+- title: "Lower Bounds on the Space-Time Complexity of Query Evaluation"
+  authors: ['C.-H. Fu', 'A. Lincoln', 'K. Deeds']
+  status: "Under review"   # PODS 2027, submission #6752
+- title: "Crow's Nest: A Cost-Aware Runtime Autoscheduling Framework for Sparse Tensor Programming"
+  authors: ['R. Shirsath', 'Y. Sheng', 'H. Nguyen', 'K. Deeds', 'W. Ahrens']
+  status: "Under review"   # PLDI 2027, submission #426
+- title: "SAPS: The Sparse Array Programming Suite"
+  authors: ['B. D. Berol', 'T. Chen', 'J. M. Cherian', 'T. R. Devi', 'A. Rajkumar', 'A. M. Joglekar', 'K. Sahni', 'K. Deeds', 'W. Ahrens']
+  status: "Under review"   # PLDI 2027, submission #1714
