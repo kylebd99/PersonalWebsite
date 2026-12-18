@@ -1,0 +1,69 @@
+% CV built from the website's content.
+%
+% The content lives in the site (publications, talks, teaching, _data/*.yml);
+% latex/build_cv.py turns it into generated/*.tex. This file only sets the
+% layout and the order of sections, so edit it freely.
+%
+% Build locally:
+%   python3 latex/build_cv.py
+%   cd latex && latexmk -pdf cv.tex
+\documentclass[11pt]{article}
+
+\usepackage[letterpaper, margin=0.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[nobottomtitles*]{titlesec}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true, urlcolor=linkblue, linkcolor=linkblue]{hyperref}
+
+\definecolor{linkblue}{RGB}{20, 70, 140}
+\definecolor{rulegray}{gray}{0.55}
+
+% Section headings: small caps with a rule underneath.
+\titleformat{\section}{\Large\scshape}{}{0pt}{}[{\color{rulegray}\titlerule}]
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\renewcommand{\bottomtitlespace}{0.12\textheight}
+
+% Entry lists.
+\newlist{cvlist}{itemize}{1}
+\setlist[cvlist]{label={}, leftmargin=0pt, itemsep=4pt, topsep=2pt, parsep=0pt}
+\newcommand{\cvvenue}[1]{\textsc{#1}:}
+% Right-aligned date that ends the line; moves to its own line rather than splitting.
+\newcommand{\cvdate}[1]{{\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfil\mbox{#1}%
+  \parfillskip=0pt \finalhyphendemerits=0 \par}}
+\newcommand{\cvdesc}[1]{{\small #1\par}}
+
+% Header fields, set by generated/header.tex.
+\newcommand{\cvname}[1]{\def\thecvname{#1}}
+\newcommand{\cvtitle}[1]{\def\thecvtitle{#1}}
+\newcommand{\cvlinks}[1]{\def\thecvlinks{#1}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small\color{rulegray}\thecvname{} --- CV}
+\fancyfoot[R]{\small\color{rulegray}Updated \today{} \quad \thepage}
+
+\setlength{\parindent}{0pt}
+
+\begin{document}
+\input{generated/header}
+\hypersetup{pdftitle={\thecvname{} -- CV}, pdfauthor={\thecvname}}
+
+\begin{center}
+  {\LARGE\bfseries \thecvname}\\[4pt]
+  {\large \thecvtitle}\\[4pt]
+  {\small \thecvlinks}
+\end{center}
+
+\input{generated/education}
+\input{generated/publications}
+\input{generated/talks}
+\input{generated/teaching}
+\input{generated/service}
+\input{generated/experience}
+
+\end{document}

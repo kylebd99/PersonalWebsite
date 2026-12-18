@@ -1,0 +1,17 @@
+# Service listed in the Service section of the CV (/cv/ and the PDF), in display order.
+# Each entry has a role, a venue (or organization), and a year.
+- role: "Program Committee Member"
+  venue: "PODS 2028"
+  year: "2028"
+- role: "Program Committee Member"
+  venue: "SIGMOD 2027"
+  year: "2027"
+- role: "Co-founder"
+  venue: "Sparse Array Consortium (sparsearray.org), with Willow Ahrens"
+  year: "2026"
+- role: "Reviewer (1 paper)"
+  venue: "Journal of the ACM (JACM)"
+  year: "2026"
+- role: "Reviewer (1 paper)"
+  venue: "The VLDB Journal (VLDBJ)"
+  year: "2026"
