@@ -162,7 +162,7 @@ def education():
 
 
 EQUAL_MARK = r"$^{*}$"
-ALPHA_MARK = r"($\alpha$)"
+ALPHA_MARK = r"(+)"
 
 # The key to the marks, set as an unnumbered footnote (\cvlegend in cv.tex)
 # on the first entry that uses a mark, so it lands on that page.
